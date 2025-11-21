@@ -215,7 +215,7 @@ void Graph::removeEdge(char src, char dest)
             if(previousEdge == NULL){//means that currentEdge is the current head of the list
                 destVertex->aHead = currentEdge->eNext; //have to move the head node up for the future
             } else {
-                previousEdge->eNext = currentEdge->eNext;//if the node isnt the head
+                previousEdge->eNext = currentEdge->eNext;//if the node isnt the head, unlink the node
             }
             delete currentEdge;
             break;
@@ -273,3 +273,113 @@ void Graph::displayMatrix()
         cout << endl;
     }
 }
+
+void Graph::bfsL(char start){//bfs adj list
+      // start searching for source vertex at head
+     vertex* srcVertex = vertices;
+    // find src
+   while(srcVertex && srcVertex->data != start)
+    {
+        srcVertex = srcVertex->vNext; //traverse list for source
+    }
+
+    //needs to be used more than once, reset all visited booleans to false
+    vertex* currentNode = vertices;
+    
+    for(int i = 0; i < maxVertices; i++)
+    {
+        visited[i] = false;
+    }
+
+        Queue q(maxVertices);//create the new queue.
+
+    int firstIndex = srcVertex->data - 'A';//conversion
+    visited[firstIndex] = true;
+    q.enqueue(firstIndex);
+
+        while(q.isEmpty() == false)
+        {//bfs traversal
+            int currentIndex = q.peek();
+
+            q.dequeue();
+
+            char currentData = 'A' + currentIndex;
+
+            vertex* currentVertex = vertices;
+                while(currentVertex != NULL && currentVertex->data != currentData){
+                    currentVertex = currentVertex->vNext;//traverse
+                }
+  
+                cout << currentData << " ";
+
+                for(edge* e = currentVertex-> aHead; e != NULL; e = e->eNext){//traverse through the adj list
+                    int neighborIndex = e->dest->data - 'A';
+
+                    if(visited[neighborIndex] == false){
+                        visited[neighborIndex] = true;//updata list
+                        q.enqueue(neighborIndex);//set up the next node
+                    }
+                }
+        }
+    }
+
+
+
+//Queue Stuff//
+
+Queue::Queue(int cap){
+    capacity = cap;
+    arr = new int[capacity];
+    front = -1;
+    rear = -1;
+    queueSize = 0;
+}
+
+Queue::~Queue(){
+    delete[] arr;
+}
+
+void Queue::enqueue(int value) {
+    if (rear >= capacity - 1){
+        cout << "Queue overflow" << endl;
+        return;
+    }
+    if(isEmpty()){
+        front = 0;
+        rear = 0;
+    }
+    else{
+        rear++;
+    }
+    arr[rear] = value;
+    queueSize++;
+}
+
+int Queue::dequeue() {
+    if(isEmpty()){
+        cout << "Queue underflow" << endl;
+        return -1;
+    }
+    int dequeued = arr[front];
+    front++;
+    queueSize--;
+
+    if(isEmpty()){
+        front = -1;
+        rear = -1;
+    }
+
+    return dequeued;
+}
+
+bool Queue::isEmpty(){
+    return queueSize == 0;
+}
+
+int Queue::peek(){
+    return arr[front];
+}
+
+
+
+

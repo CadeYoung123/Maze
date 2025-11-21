@@ -22,6 +22,27 @@ struct vertex
     edge* aHead;//adj list head
 };
 
+//Queue Stuff
+class Queue
+{
+    private:
+        int capacity;
+        int front;
+        int rear;
+        int queueSize;
+        int* arr;
+
+    public:
+        Queue(int cap);
+        ~Queue();
+
+        void enqueue(int value);
+        int dequeue();
+        bool isEmpty();
+        int peek();
+};
+
+//graph
 class Graph
 {
     private:
@@ -52,5 +73,6 @@ class Graph
         void displayMatrix();
 
 };
+
 
 #endif

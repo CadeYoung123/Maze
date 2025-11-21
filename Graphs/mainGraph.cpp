@@ -33,9 +33,9 @@ int main()
     g.addEdge('C', 'H', 14);
 
     // Removing a vertex and some edges
-    // g.removeVertex('F');
-    // g.removeEdge('C', 'H');
-    // g.removeEdge('D', 'E');
+     g.removeVertex('F');
+     g.removeEdge('C', 'H');
+     g.removeEdge('D', 'E');
 
     // Display adjacency list and matrix
     g.displayList();
