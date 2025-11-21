@@ -323,6 +323,46 @@ void Graph::bfsL(char start){//bfs adj list
         }
     }
 
+void Graph::bfsM(char start){//logic basically the same as bfsL
+    
+    int firstIndex = start - 'A';
+
+    for(int i = 0; i < maxVertices; i++)//reset
+    {
+        visited[i] = false;
+    }
+
+    
+    Queue q(maxVertices);//create the new queue.
+
+
+    visited[firstIndex] = true;
+    q.enqueue(firstIndex);//manually enter first index - makes sure function has something
+
+        while(q.isEmpty() == false)
+        {//bfs traversal
+            int currentIndex = q.peek();//copy
+
+            q.dequeue();
+
+            char currentData = 'A' + currentIndex;
+
+            vertex* currentVertex = vertices;
+                while(currentVertex != NULL && currentVertex->data != currentData){
+                    currentVertex = currentVertex->vNext;//traverse
+                }
+  
+                cout << currentData << " ";
+
+                for(int i = 0; i < maxVertices; i++){//traverse through the adj list
+
+                    if(visited[i] == false && adjMatrix[currentIndex][i] == 0){//check if connectin exists and hasnt been visited
+                        visited[i] = true;//updata list
+                        q.enqueue(i);//set up the next node
+                    }
+                }
+        }
+    }
 
 
 //Queue Stuff//
