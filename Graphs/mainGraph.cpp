@@ -44,10 +44,15 @@ int main()
     cout << endl;
 
     // Perform BFS and DFS starting from vertex 'A'
-    // g.bfsL('A');
-    // g.bfsM('A');
-    // g.dfsL('A');
-    // g.dfsM('A');  
+    g.bfsL('A');
+    cout<<"\n";
+    g.bfsM('A');
+     cout<<"\n";
+    g.dfsL('A');
+     cout<<"\n";
+    g.dfsM('A');  
+
+    g.detectCycle('A');
 
 
     cout << endl;

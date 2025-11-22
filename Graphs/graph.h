@@ -42,6 +42,24 @@ class Queue
         int peek();
 };
 
+//stack stuff
+class Stack{
+private:
+
+    int capacity;
+    int* arr;
+    int top;
+
+public:
+    Stack(int cap);
+    ~Stack();
+
+void push(int value);
+int pop();
+int peek();
+bool isEmpty();
+};
+
 //graph
 class Graph
 {
@@ -67,12 +85,17 @@ class Graph
         void bfsM(char start);
         void dfsL(char start);
         void dfsM(char start);
-
+        
         // display
         void displayList();
         void displayMatrix();
 
+        //optional
+        bool detectCycle(char start);
+
 };
+
+
 
 
 #endif

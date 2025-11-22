@@ -356,7 +356,7 @@ void Graph::bfsM(char start){//logic basically the same as bfsL
 
                 for(int i = 0; i < maxVertices; i++){//traverse through the adj list
 
-                    if(visited[i] == false && adjMatrix[currentIndex][i] == 0){//check if connectin exists and hasnt been visited
+                    if(visited[i] == false && adjMatrix[currentIndex][i] != 0){//check if connectin exists and hasnt been visited
                         visited[i] = true;//updata list
                         q.enqueue(i);//set up the next node
                     }
@@ -364,6 +364,119 @@ void Graph::bfsM(char start){//logic basically the same as bfsL
         }
     }
 
+void Graph::dfsL(char start){
+    int firstIndex = start - 'A';
+
+    for(int i = 0; i < maxVertices; i++)
+    {
+        visited[i] = false;
+    }//update
+    
+    Stack s(maxVertices);//stack w/ size max vert.
+    s.push(firstIndex);
+
+
+    while(s.isEmpty() != true){
+        int currentIndex = s.pop();
+
+    if(visited[currentIndex] == false){
+        visited[currentIndex] = true;
+        char currentData = 'A' + currentIndex;
+        cout << currentData << " ";
+
+        vertex* currentVertex = vertices;//find the current
+        while(currentVertex != NULL && currentVertex->data != currentData){
+            currentVertex = currentVertex->vNext;//traverse
+        }
+    
+        if(currentVertex != NULL){ 
+
+         for(edge* e = currentVertex-> aHead; e != NULL; e = e->eNext){//traverse through the adj list
+                    int neighborIndex = e->dest->data - 'A';
+
+            if(visited[neighborIndex] == false){
+                s.push(neighborIndex);
+            }
+        }
+}
+}
+}
+}
+
+void Graph::dfsM(char start){
+    int firstIndex = start - 'A';
+
+    for(int i = 0; i < maxVertices; i++)
+    {
+        visited[i] = false;
+    }//update
+
+
+     Stack s(maxVertices);//stack w/ size max vert.
+    s.push(firstIndex);
+
+
+    while(s.isEmpty() != false){
+        int currentIndex = s.pop();
+
+    if(visited[currentIndex] == false){
+        visited[currentIndex] = true;
+        char currentData = 'A' + currentIndex;
+        cout << currentData << " ";
+    
+
+         for(int i = 0; i < maxVertices; i++){//traverse through the matrixZZ
+            if(visited[i] == false && adjMatrix[currentIndex][i] != 0){
+                s.push(i);
+            }
+        }
+}
+}
+} 
+
+bool Graph::detectCycle(char start){
+    int* yOrNParent = new int[maxVertices];//makes it easier to track parents
+    for(int i = 0; i < maxVertices; i++)
+    {
+        visited[i] = false;
+        yOrNParent[i] = -1;//by default, no nodes have parents
+    }//update
+
+    int firstIndex = start - 'A';
+    Queue q(maxVertices);
+
+    visited[firstIndex] = true;
+    q.enqueue(firstIndex);
+
+    while(q.isEmpty() ==  false){//go through all vertices
+        int currentIndex = q.dequeue();
+
+         vertex* currentVertex = vertices;
+         char currentData = 'A' + currentIndex;
+                while(currentVertex != NULL && currentVertex->data != currentData){
+                    currentVertex = currentVertex->vNext;//traverse
+                }
+
+    if(currentVertex != NULL){//make sure vert exists
+        for(edge* e = currentVertex-> aHead; e != NULL; e = e->eNext){//traverse through the adj list
+                    int neighborIndex = e->dest->data - 'A';
+
+                    if(visited[neighborIndex] == false){
+                        visited[neighborIndex] = true;//updata list
+                        q.enqueue(neighborIndex);//set up the next node
+                    }
+                    if(neighborIndex != yOrNParent[currentIndex]){
+                        delete[] yOrNParent;//delete problematic index
+                        cout<<"Cycle Detected!\n";
+                        return true;
+                    }
+        }
+    }
+}//end of while
+delete[]yOrNParent;//delete the temporary array
+cout<<"No Cycle Detected\n";
+return false; //if none of the if statements triggered, there is not loop
+}
 
 //Queue Stuff//
 
@@ -420,6 +533,51 @@ int Queue::peek(){
     return arr[front];
 }
 
+//stack stuff
+Stack::Stack(int cap){
+    capacity = cap;
+    arr = new int[capacity];
+    top = -1;
+}
 
+Stack::~Stack()
+{
+    delete[] arr;
+}
+
+void Stack::push(int value) {
+    if (top >= capacity){
+        cout << "Stack overflow" << endl;
+        return;
+    }
+    top++;
+    arr[top] = value;
+
+}
+
+int Stack::pop() {
+    if (isEmpty()){
+        cout << "Stack underflow" << endl;
+        return -1;
+    }
+    int popped = arr[top--];
+    return popped;
+
+}
+
+int Stack::peek() {
+    if(isEmpty()){
+        cout << " Stack is empty" << endl;
+        return -1;
+    }
+
+    return arr[top];
+}
+
+
+bool Stack::isEmpty() {
+    return top == -1;
+
+}
 
 
